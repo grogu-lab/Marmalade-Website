@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Chivo+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0;background:#0b0a0e;color:#ece9f4;font-family:'Sora',sans-serif;}
+  a{color:#c9a5f2;text-decoration:none;} a:hover{color:#e0ccfa;}
+  ::selection{background:#c9a5f2;color:#0b0a0e;}
+</style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;flex-direction:column;background:#0b0a0e" data-screen-label="Contact">
+
+  <nav style="display:flex;align-items:center;justify-content:space-between;padding:28px 48px;max-width:1100px;width:100%;margin:0 auto;box-sizing:border-box">
+    <a href="Home.dc.html" style="display:flex;align-items:center;gap:10px;color:#ece9f4;font-weight:700;font-size:18px;letter-spacing:0.02em">
+      <span style="width:14px;height:14px;background:#3fe0cf;transform:rotate(45deg);border-radius:3px;display:inline-block"></span>
+      Marmalade
+    </a>
+    <div style="display:flex;gap:32px;font-size:14px;font-family:'Chivo Mono',monospace">
+      <a href="Contact.dc.html" style="color:#c9a5f2">contact</a>
+    </div>
+  </nav>
+
+  <main style="max-width:640px;margin:0 auto;padding:90px 24px 110px;width:100%;box-sizing:border-box;text-align:center">
+    <p style="margin:0 0 20px;font-family:'Chivo Mono',monospace;font-size:14px;color:#3fe0cf;letter-spacing:0.12em">// contact</p>
+    <h1 style="margin:0 0 20px;font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1.1;letter-spacing:-0.02em">Say hello</h1>
+    <p style="margin:0 0 48px;font-size:17px;line-height:1.7;color:#a9a2b8;text-wrap:pretty">Questions, Bug reports, or Feedback. Pick a channel. </p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;text-align:left">
+      <!-- WIRE-ME: set your email in the logic script below (contactEmail) -->
+      <button onClick="{{ toggleEmail }}" style="border:1px solid #2a2438;border-radius:14px;padding:26px 22px;display:flex;flex-direction:column;gap:12px;color:#ece9f4;background:none;font:inherit;text-align:left;cursor:pointer" style-hover="border-color:#3fe0cf">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3fe0cf" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"></rect><path d="M2 7l10 7 10-7"></path></svg>
+        <strong style="font-size:15px">Email</strong>
+        <sc-if value="{{ emailShown }}" hint-placeholder-val="{{ false }}">
+          <span style="font-family:'Chivo Mono',monospace;font-size:12px;color:#3fe0cf">{{ contactEmail }}</span>
+        </sc-if>
+        <sc-if value="{{ emailHidden }}" hint-placeholder-val="{{ true }}">
+          <span style="font-family:'Chivo Mono',monospace;font-size:12px;color:#8b8496">click to reveal the inbox</span>
+        </sc-if>
+      </button>
+      <!-- WIRE-ME: your X profile URL -->
+      <a href="https://x.com/MarmaladeApp26" target="_blank" rel="noopener" style="border:1px solid #2a2438;border-radius:14px;padding:26px 22px;display:flex;flex-direction:column;gap:12px;color:#ece9f4" style-hover="border-color:#3fe0cf">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#3fe0cf"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25h6.826l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+        <strong style="font-size:15px">X</strong>
+        <span style="font-family:'Chivo Mono',monospace;font-size:12px;color:#8b8496">updates &amp; announcements</span>
+      </a>
+      <!-- WIRE-ME: your YouTube channel URL -->
+      <a href="https://youtube.com/@MarmaladeDesktop" target="_blank" rel="noopener" style="border:1px solid #2a2438;border-radius:14px;padding:26px 22px;display:flex;flex-direction:column;gap:12px;color:#ece9f4" style-hover="border-color:#3fe0cf">
+        <svg width="22" height="20" viewBox="0 0 24 24" fill="#3fe0cf"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"></path></svg>
+        <strong style="font-size:15px">YouTube</strong>
+        <span style="font-family:'Chivo Mono',monospace;font-size:12px;color:#8b8496">demos &amp; walkthroughs</span>
+      </a>
+    </div>
+  </main>
+
+  <footer style="margin-top:auto;border-top:1px solid #1d1927;padding:36px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1100px;width:100%;margin-left:auto;margin-right:auto;box-sizing:border-box;flex-wrap:wrap">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-family:'Chivo Mono',monospace;font-size:12px;color:#69627a">Marmalade &copy; 2026 &middot; made for your desktop</span>
+      <a href="Terms.dc.html" style="font-family:'Chivo Mono',monospace;font-size:12px;color:#3fe0cf" style-hover="color:#7fe9dd">terms &amp; conditions</a>
+      <a href="Privacy.dc.html" style="font-family:'Chivo Mono',monospace;font-size:12px;color:#3fe0cf" style-hover="color:#7fe9dd">privacy policy</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:22px">
+      <!-- WIRE-ME: your X profile URL -->
+      <a href="https://x.com/MarmaladeApp26" target="_blank" rel="noopener" aria-label="X" style="color:#3fe0cf;display:flex" style-hover="color:#7ff0e3">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25h6.826l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+      </a>
+      <!-- WIRE-ME: your YouTube channel URL -->
+      <a href="https://youtube.com/@MarmaladeDesktop" target="_blank" rel="noopener" aria-label="YouTube" style="color:#3fe0cf;display:flex" style-hover="color:#7ff0e3">
+        <svg width="22" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"></path></svg>
+      </a>
+      <!-- WIRE-ME: your contact email -->
+      <a href="mailto:marmaladesupport@proton.me" style="font-family:'Chivo Mono',monospace;font-size:13px;color:#3fe0cf" style-hover="color:#7ff0e3">say hi &rarr;</a>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { emailShown: false };
+  renderVals() {
+    return {
+      contactEmail: "marmaladesupport@proton.me", 
+      emailShown: this.state.emailShown,
+      emailHidden: !this.state.emailShown,
+      toggleEmail: () => this.setState(s => ({ emailShown: !s.emailShown })),
+    };
+  }
+}
+</script>
+</body>
+</html>

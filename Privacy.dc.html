@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0;background:#0b0a0e;font-family:'Sora',system-ui,sans-serif;color:#ece9f4}
+  a{color:#3fe0cf}a:hover{color:#7fe9dd}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Chivo+Mono:wght@400&amp;display=swap" rel="stylesheet">
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+  <nav style="display:flex;align-items:center;justify-content:space-between;padding:28px 48px;max-width:1100px;width:100%;margin:0 auto;box-sizing:border-box">
+    <a href="Home.dc.html" style="display:flex;align-items:center;gap:12px;color:#ece9f4">
+      <div style="width:14px;height:14px;background:#3fe0cf;border-radius:4px;transform:rotate(45deg)"></div>
+      <span style="font-weight:700;font-size:18px;letter-spacing:-0.02em">Marmalade</span>
+    </a>
+    <div style="display:flex;gap:32px;font-size:14px;font-family:'Chivo Mono',monospace">
+      <a href="Contact.dc.html" style="color:#8b8496" style-hover="color:#e0ccfa">contact</a>
+    </div>
+  </nav>
+
+  <section style="max-width:860px;margin:0 auto;padding:60px 24px 100px;width:100%;box-sizing:border-box" data-screen-label="Privacy">
+    <p style="margin:0 0 20px;font-family:'Chivo Mono',monospace;font-size:14px;color:#3fe0cf;letter-spacing:0.12em">// legal</p>
+    <h1 style="margin:0 0 12px;font-size:clamp(32px,5vw,48px);font-weight:800;line-height:1.1;letter-spacing:-0.02em">Privacy Policy</h1>
+    <p style="margin:0 0 48px;font-family:'Chivo Mono',monospace;font-size:12px;color:#69627a">last updated: (Format: YYYY/MM/DD) 2026/08/11</p>
+
+    
+    <p style="margin:0;font-size:16px;line-height:1.7;color:#a9a2b8;text-wrap:pretty;margin-bottom:36px">Marmalade is a local-first desktop application. This policy explains, plainly, what data the app touches, where it goes, and what our website does. If a section doesn't apply to you, it's still here so you know it was considered</p><div style="display:flex;flex-direction:column;gap:36px">
+      <div>
+        <h2 style="margin:0 0 12px;font-size:20px;font-weight:700">1. Summary</h2>
+        <p style="margin:0;font-size:16px;line-height:1.7;color:#a9a2b8;text-wrap:pretty">- Marmalade runs on your own computer (locally). Your chats, reminders, and settings are stored only on your device and are never sent to us - we do not operate on any server that receives your data.</p>
+      </div>
+      <div>
+        <h2 style="margin:0 0 12px;font-size:20px;font-weight:700">2. Data stored on your device</h2>
+        <p style="margin:0;font-size:16px;line-height:1.7;color:#a9a2b8;text-wrap:pretty">Marmalade stores the following locally, under&nbsp;`%AppData%\Marmalade\` on your own machine:<br><br> | File | Contents |&nbsp;<br>| --- | --- |<br>|&nbsp;&nbsp;`Settings.json` | Your app preferences (Mic hotkey, Selected Mic/Speaker, Toggles) |<br>|&nbsp;&nbsp;`Reminders.json`| Reminders you've created |<br>|&nbsp;&nbsp;`chatlog.jsonl` | Your chat history with the local model, provided that history is enabled |<br><br>None of this leaves your device. We do not have access to it, do not receive copies of it, and do not operate on a backend that stores it. You can delete all of it at any time by deleting the `%AppData%\Marmalade\` folder, or within the app itself by using Settings &gt; Clear chat history.</p>
+      </div>
+      <div>
+        <h2 style="margin:0 0 12px;font-size:20px;font-weight:700">3. Data sent to third parties</h2>
+        <p style="margin:0;font-size:16px;line-height:1.7;color:#a9a2b8;text-wrap:pretty">Marmalade is designed to keep processing local wherever possible.<br>Currently, two optional features are exceptions:<br><br>- Weather lookups. If you ask Marmalade about the weather, it sends an API request containing your public IP address to [ip-api.com](https://ip-api.com) for approximate (city-level) geolocation, then queries [open-meteo.com](https://open-meteo.com) for the forecast. Neither request includes your name, chat content or any other identifying information - only what's needed for the lookup. These are third-party services with their own privacy practices, which we don't control.<br><br>- CPU / RAM / GPU checks run entirely on your machine and involve no network requests.&nbsp;<br>- Software dependencies. On each launch, Marmalade may fetch missing Python packages from the Python Package Index (PyPI). This is a software download, not a transmission of your personal data.<br><br>Chat, voice, and reminder features do not send data to us or to any third party by default: conversations are processed by a local Ollama model running on your machine, and speech is processed locally via Piper (text-to-speech) and Windows' built-in offline speech recognition (speech-to-text). None of this audio or text is transmitted anywhere.</p>
+      </div>
+      <div>
+        <h2 style="margin:0 0 12px;font-size:20px;font-weight:700">4. Microphone use</h2>
+        <p style="margin:0;font-size:16px;line-height:1.7;color:#a9a2b8;text-wrap:pretty">If you enable voice input, Marmalade accesses your microphone to convert speech to text using Windows' offline dictation engine. Audio is processed on-device and is not recorded to disk or transmitted over the network.</p>
+      </div>
+      <div>
+        <h2 style="margin:0 0 12px;font-size:20px;font-weight:700">5. Our website</h2>
+        <p style="margin:0;font-size:16px;line-height:1.7;color:#a9a2b8;text-wrap:pretty">The Marmalade website hosts release downloads, changelogs and documentation only. It does not use analytics or advertising trackers, does not set tracking cookies, and does not ask you to create an account or provide an email address. Note that our hosting provider may, like virtually all web hosts, keep standard server access logs (e.g. IP address, browser type, timestamp) for security and abuse prevention. We don't actively use these logs for tracking and don't combine them with any other data.</p>
+      </div>
+      <div>
+        <h2 style="margin:0 0 12px;font-size:20px;font-weight:700">6. Children's privacy</h2>
+        <p style="margin:0;font-size:16px;line-height:1.7;color:#a9a2b8;text-wrap:pretty">Marmalade is not directed toward children under the age of 13, and we don't knowingly collect data from children, consistent with the local-only designed described above in sections 1, 2, and 3.</p>
+      </div>
+      <div>
+        <h2 style="margin:0 0 12px;font-size:20px;font-weight:700">7. Your rights</h2>
+        <p style="margin:0;font-size:16px;line-height:1.7;color:#a9a2b8;text-wrap:pretty">Because Marmalade does not transmit or store your data on our systems, most data-subject rights (access, deletion, portability) are naturally satisfied by the fact that the data lives only on your machine and under your control — deleting the `%AppData%\Marmalade` folder deletes it entirely. If you have questions about the third-party services in Section 3, you may want to review their own privacy policies directly.</p>
+      </div>
+      <div>
+        <h2 style="margin:0 0 12px;font-size:20px;font-weight:700">8. Changes to this policy</h2>
+        <p style="margin:0;font-size:16px;line-height:1.7;color:#a9a2b8;text-wrap:pretty">If Marmalade adds features that change what's collected or transmitted (e.g. optional cloud sync in the future), this policy will be updated before that feature ships, and the "Last updated" date above will change.</p>
+      </div>
+      <div>
+        <h2 style="margin:0 0 12px;font-size:20px;font-weight:700">9. Contact</h2>
+        <p style="margin:0;font-size:16px;line-height:1.7;color:#a9a2b8;text-wrap:pretty">Questions about this policy: <span style="color:#3fe0cf">marmaladesupport@proton.me</span></p>
+      </div>
+    </div>
+  </section>
+
+  <footer style="margin-top:auto;border-top:1px solid #1d1927;padding:36px 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1100px;width:100%;margin-left:auto;margin-right:auto;box-sizing:border-box">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-family:'Chivo Mono',monospace;font-size:12px;color:#69627a">Marmalade © 2026 · made for your desktop</span>
+      <a href="Terms.dc.html" style="font-family:'Chivo Mono',monospace;font-size:12px;color:#3fe0cf" style-hover="color:#7fe9dd">terms &amp; conditions</a>
+      <a href="Privacy.dc.html" style="font-family:'Chivo Mono',monospace;font-size:12px;color:#3fe0cf" style-hover="color:#7fe9dd">privacy policy</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:22px">
+      <!-- WIRE-ME: your X profile URL -->
+      <a href="https://x.com/MarmaladeApp26" aria-label="X" style="display:flex" style-hover="opacity:0.8"><svg width="18" height="18" viewBox="0 0 24 24" fill="#3fe0cf"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a>
+      <!-- WIRE-ME: your YouTube channel URL -->
+      <a href="https://www.youtube.com/@MarmaladeDesktop" aria-label="YouTube" style="display:flex" style-hover="opacity:0.8"><svg width="22" height="22" viewBox="0 0 24 24" fill="#3fe0cf"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"></path></svg></a>
+    </div>
+  </footer>
+</div>
+</x-dc>
+</body>
+</html>

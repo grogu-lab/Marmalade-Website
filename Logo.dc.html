@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0;background:#0e0c14;font-family:'Sora',system-ui,sans-serif;color:#ece9f4}
+  a{color:#3fe0cf}a:hover{color:#7fe9dd}
+  @keyframes jarWiggle{0%,100%{transform:rotate(0deg) translateY(0);}25%{transform:rotate(-2.5deg) translateY(-6px);}75%{transform:rotate(2.5deg) translateY(-6px);}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Chivo+Mono:wght@400&amp;display=swap" rel="stylesheet">
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:60px 20px;box-sizing:border-box">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+    <h1 style="margin:0;font-size:26px;font-weight:700">Marmalade logo</h1>
+    <span style="font-family:'Chivo Mono',monospace;font-size:12px;color:#8b8496">based on your blueprint — jar, spoon and all</span>
+  </div>
+
+  <svg width="320" height="360" viewBox="0 0 320 360" style="animation: {{ wobbleAnim }}">
+    <defs>
+      <linearGradient id="jam" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="{{ jamTop }}"></stop>
+        <stop offset="0.55" stop-color="{{ jamMid }}"></stop>
+        <stop offset="1" stop-color="{{ jamDeep }}"></stop>
+      </linearGradient>
+      <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="{{ lidTop }}"></stop>
+        <stop offset="1" stop-color="{{ lidDeep }}"></stop>
+      </linearGradient>
+      <linearGradient id="spoon" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#b9bec7"></stop>
+        <stop offset="1" stop-color="#8a8f99"></stop>
+      </linearGradient>
+    </defs>
+    <g id="full-logo">
+    <!-- spoon handle -->
+    <g transform="rotate(20 218 120)">
+      <rect x="210" y="-14" width="15" height="180" rx="7" fill="url(#spoon)" stroke="#5c6068" stroke-width="3"></rect>
+    </g>
+    <!-- jar body -->
+    <path d="M70 118 Q66 122 66 132 L66 310 Q66 330 90 336 Q125 344 160 344 Q195 344 230 336 Q254 330 254 310 L254 132 Q254 122 250 118 Z" fill="url(#jam)" stroke="{{ outline }}" stroke-width="5" stroke-linejoin="round"></path>
+    <!-- glass rim / lid band -->
+    <ellipse cx="160" cy="118" rx="94" ry="20" fill="url(#lid)" stroke="{{ outline }}" stroke-width="5"></ellipse>
+    <ellipse cx="160" cy="112" rx="80" ry="14" fill="{{ rim }}" stroke="{{ outline }}" stroke-width="4"></ellipse>
+    <sc-if value="{{ spillOn }}" hint-placeholder-val="{{ true }}">
+    <!-- marmalade spilling over the rim -->
+    <path d="M76 122 Q78 132 84 138 Q92 146 88 156 Q84 168 94 170 Q104 171 102 158 Q100 146 106 138 Q112 130 114 124 Z" fill="url(#jam)" stroke="{{ outline }}" stroke-width="4" stroke-linejoin="round"></path>
+    <path d="M196 128 Q198 138 205 144 Q212 150 210 160 Q209 169 217 168 Q224 167 222 156 Q220 146 227 139 Q234 132 236 126 Z" fill="url(#jam)" stroke="{{ outline }}" stroke-width="4" stroke-linejoin="round"></path>
+    <ellipse cx="91" cy="176" rx="6" ry="8" fill="{{ jamMid }}" stroke="{{ outline }}" stroke-width="3"></ellipse>
+    </sc-if>
+    <!-- glossy highlights -->
+    <path d="M86 150 Q82 230 86 296" fill="none" stroke="{{ gloss }}" stroke-width="12" stroke-linecap="round" opacity="0.75"></path>
+    <path d="M108 146 Q106 168 108 188" fill="none" stroke="{{ gloss }}" stroke-width="8" stroke-linecap="round" opacity="0.6"></path>
+    <!-- bubbles in the jam -->
+    <circle cx="220" cy="180" r="7" fill="{{ bubble }}" opacity="0.8"></circle>
+    <circle cx="205" cy="205" r="4" fill="{{ bubble }}" opacity="0.6"></circle>
+    <circle cx="95" cy="315" r="5" fill="{{ bubble }}" opacity="0.6"></circle>
+    </g>
+  </svg>
+
+  <div style="display:flex;gap:26px;align-items:flex-end">
+    <svg width="64" height="72" viewBox="0 0 320 360"><use href="#full-logo"></use></svg>
+    <span style="font-family:'Chivo Mono',monospace;font-size:12px;color:#69627a">scales cleanly to favicon size</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:760,&quot;height&quot;:720},&quot;flavor&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Lilac&quot;,&quot;Classic orange&quot;,&quot;Minty turquoise&quot;],&quot;default&quot;:&quot;Lilac&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Look&quot;},&quot;spill&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Look&quot;},&quot;wobble&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const flavors = {
+      "Lilac": { jamTop:"#dda0dd", jamMid:"#9a7fe8", jamDeep:"#6a5acd", lidTop:"#b3d4fa", lidDeep:"#7FB2F5", rim:"#d6e7fd", outline:"#4b3a8c", gloss:"#e6d9f7", bubble:"#c9b8f0" },
+      "Classic orange": { jamTop:"#ffb300", jamMid:"#ff8f00", jamDeep:"#e65c00", lidTop:"#ffd54f", lidDeep:"#ffa000", rim:"#ffe082", outline:"#7a3b00", gloss:"#ffe3a1", bubble:"#ffcc80" },
+      "Minty turquoise": { jamTop:"#7fe9dd", jamMid:"#3fe0cf", jamDeep:"#1fa89b", lidTop:"#b3d4fa", lidDeep:"#7FB2F5", rim:"#d6e7fd", outline:"#14655d", gloss:"#d9f9f4", bubble:"#a8f0e6" },
+    };
+    const f = flavors[this.props.flavor ?? "Lilac"] ?? flavors["Lilac"];
+    return {
+      ...f,
+      spillOn: this.props.spill ?? true,
+      wobbleAnim: (this.props.wobble ?? false) ? "jarWiggle 2.6s ease-in-out infinite" : "none",
+    };
+  }
+}
+</script>
+</body>
+</html>
